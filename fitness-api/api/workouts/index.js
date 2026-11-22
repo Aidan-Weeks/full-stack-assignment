@@ -33,6 +33,17 @@ router.post('/', (req, res) => {
     workoutsData.total_results++;
 });
 
+router.put('/:id', (req, res) => {
+    const { id } = req.params;
+    const workoutIndex = workoutsData.workouts.findIndex(workout => workout.id === id);
+    if (workoutIndex === -1) {
+        return res.status(404).json({ status: 404, message: 'Workout not found' });
+    }
+    const updatedWorkout = { ...workoutsData.workouts[workoutIndex], ...req.body, id: id };
+    workoutsData.workouts[workoutIndex] = updatedWorkout;
+    res.json(updatedWorkout);
+});
+
 router.delete('/:id', (req, res) => {
     const { id } = req.params;
     const workoutIndex = workoutsData.workouts.findIndex(workout => workout.id === id);

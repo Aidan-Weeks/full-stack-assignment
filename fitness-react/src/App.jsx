@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { getWorkouts, addWorkout as addWorkoutApi, deleteWorkout as deleteWorkoutApi} from './api/workouts-api';
+import { getWorkouts, addWorkout as addWorkoutApi, updateWorkout as updateWorkoutApi, deleteWorkout as deleteWorkoutApi} from './api/workouts-api';
 import Workout from './components/workout';
 import WorkoutForm from './components/WorkoutForm';
 import Container from '@mui/material/Container';
@@ -22,9 +22,11 @@ function App() {
       .catch((err) => setError(err.message));
   };
 
-    const updateWorkout = (update) => {
-        setWorkouts(workouts.map((workout) => (workout.id === update.id ? update : workout)));
-    }
+   const updateWorkout = (update) => {
+    updateWorkoutApi(update)
+      .then((saved) => setWorkouts(workouts.map((workout) => (workout.id === saved.id ? saved : workout))))
+      .catch((err) => setError(err.message));
+  };
 
    const deleteWorkout = (id) => {
     deleteWorkoutApi(id)
