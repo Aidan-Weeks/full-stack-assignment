@@ -5,6 +5,7 @@ import WorkoutForm from './components/WorkoutForm';
 import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
 import Paper from '@mui/material/Paper';
+import Alert from '@mui/material/Alert';
 
 function App() {
     const [workouts, setWorkouts] = useState([]);
@@ -16,21 +17,21 @@ function App() {
       .catch((err) => setError(err.message));
   }, []);
 
-     const addWorkout = (workout) => {
+  const addWorkout = (workout) => {
     addWorkoutApi(workout)
-      .then((saved) => setWorkouts([...workouts, saved]))
+      .then((saved) => setWorkouts((prev) => [...prev, saved]))
       .catch((err) => setError(err.message));
   };
 
-   const updateWorkout = (update) => {
+  const updateWorkout = (update) => {
     updateWorkoutApi(update)
-    .then((saved) => setWorkouts((prev) => prev.map((workout) => (workout._id === saved._id ? saved : workout))))
-    .catch((err) => setError(err.message));
+      .then((saved) => setWorkouts((prev) => prev.map((workout) => (workout._id === saved._id ? saved : workout))))
+      .catch((err) => setError(err.message));
   };
 
-   const deleteWorkout = (id) => {
+  const deleteWorkout = (id) => {
     deleteWorkoutApi(id)
-    .then(() => setWorkouts((prev) => prev.filter((workout) => workout._id !== id)))
+      .then(() => setWorkouts((prev) => prev.filter((workout) => workout._id !== id)))
       .catch((err) => setError(err.message));
   };
 
@@ -40,6 +41,12 @@ function App() {
         Fitness Tracker
       </Typography>
 
+      {error && (
+        <Alert severity="error" onClose={() => setError('')} sx={{ mb: 2 }}>
+          {error}
+        </Alert>
+      )}
+
       <Paper sx={{ p: 2, mb: 3 }}>
         <WorkoutForm onSubmit={addWorkout} />
       </Paper>
@@ -47,7 +54,7 @@ function App() {
       {workouts.length === 0 && (
         <Typography color="text.secondary">No workouts yet. Add your first one above.</Typography>
       )}
-      
+
       {workouts.map((w) => (
         <Workout key={w._id} workout={w} onUpdate={updateWorkout} onDelete={deleteWorkout} />      ))}
     </Container>
