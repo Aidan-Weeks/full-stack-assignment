@@ -7,6 +7,15 @@ export const getWorkouts = async () => {
   }
   return response.json();
 };
+export const getWorkoutById = async (id) => {
+  const response = await fetch(`/api/workouts/${id}`, {
+    headers: { Authorization: localStorage.getItem('token') },
+  });
+  if (!response.ok) {
+    throw new Error(`Could not load workout (${response.status})`);
+  }
+  return response.json();
+};
 
 export const addWorkout = async (workout) => {
   const response = await fetch('/api/workouts', {

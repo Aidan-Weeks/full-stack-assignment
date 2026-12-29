@@ -7,6 +7,8 @@ import IconButton from '@mui/material/IconButton';
 import EditIcon from '@mui/icons-material/Edit';
 import DeleteIcon from '@mui/icons-material/Delete';
 import WorkoutForm from './WorkoutForm';
+import Button from '@mui/material/Button';
+import { Link } from 'react-router';
 
 function Workout ({workout, onUpdate, onDelete }){
     const [editing, setEditing] = useState(false);
@@ -35,6 +37,8 @@ function Workout ({workout, onUpdate, onDelete }){
         <Typography>{workout.weight} kg · {workout.sets} × {workout.reps}</Typography>
       </CardContent>
  <CardActions>
+    <Button component={Link} to={`/workouts/${workout._id}`}>View</Button>
+
         <IconButton aria-label="edit" onClick={() => setEditing(true)}>
           <EditIcon />
         </IconButton>
