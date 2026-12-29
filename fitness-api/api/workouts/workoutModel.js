@@ -8,6 +8,7 @@ const WorkoutSchema = new Schema({
   weight: { type: Number, required: true, min: 0 },
   sets: { type: Number, required: true, min: 1 },
   reps: { type: Number, required: true, min: 1 },
+  userId: { type: Schema.Types.ObjectId, ref: 'User', required: true, immutable: true },
 }, {
   timestamps: { createdAt: 'created_at', updatedAt: 'updated_at' },
 });

@@ -5,13 +5,12 @@ const router = express.Router();
 
 // Get all tasks
 router.get('/', async (req, res) => {
-    const workouts = await Workout.find().sort({ date: -1 });
+    const workouts = await Workout.find({ userId: req.user._id }).sort({ date: -1 });
     res.status(200).json(workouts);
 });
 
 router.get('/:id', async (req, res) => {
-    const { id } = req.params;
-    const workout = await Workout.findById(id);
+    const workout = await Workout.findOne({ _id: req.params.id, userId: req.user._id });
     if (!workout) {
         return res.status(404).json({ status: 404, message: 'Workout not found' });
     }
@@ -19,14 +18,13 @@ router.get('/:id', async (req, res) => {
 });
 
 router.post('/', async (req, res) => {
-    const workout = await Workout(req.body).save();
+    const workout = await Workout({ ...req.body, userId: req.user._id }).save();
     res.status(201).json(workout);
 });
 
 router.put('/:id', async (req, res) => {
-    const { id } = req.params;
-    const workout = await Workout.findByIdAndUpdate(
-        id,
+    const workout = await Workout.findOneAndUpdate(
+        { _id: req.params.id, userId: req.user._id },
         req.body,
         { returnDocument: 'after', runValidators: true }
     );
@@ -37,7 +35,7 @@ router.put('/:id', async (req, res) => {
 });
 
 router.delete('/:id', async (req, res) => {
-    const result = await Workout.deleteOne({ _id: req.params.id });
+    const result = await Workout.deleteOne({ _id: req.params.id, userId: req.user._id });
     if (result.deletedCount) {
         res.status(204).send();
     } else {
