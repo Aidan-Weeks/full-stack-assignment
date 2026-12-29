@@ -20,7 +20,7 @@ export const addWorkout = async (workout) => {
 };
 
 export const updateWorkout = async (workout) => {
-  const id = workout._id ?? workout.id;   // 
+  const id = workout._id ?? workout.id;
   const response = await fetch(`/api/workouts/${id}`, {
     method: 'PUT',
     headers: { 'Content-Type': 'application/json' },

@@ -1,6 +1,9 @@
 import dotenv from 'dotenv';
 import express from 'express';
+import './db';
 import workoutsRouter from './api/workouts';
+import sensorDataRouter from './api/sensorData';   
+
 
 dotenv.config();
 
@@ -13,6 +16,7 @@ app.use(express.json());
 app.use(express.static('public'));
 
 app.use('/api/workouts', workoutsRouter);
+app.use('/api/sensor-data', sensorDataRouter); 
 
 app.listen(port, () => {
   console.info(`Server running at ${port}`);

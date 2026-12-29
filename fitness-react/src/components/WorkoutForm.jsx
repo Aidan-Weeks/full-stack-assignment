@@ -12,7 +12,7 @@ function WorkoutForm({initialValues = empty, onSubmit, submitLabel = 'Add workou
 
      const handleSubmit = (e) => {
     e.preventDefault();
-    if (!form.date || !form.weight || !form.sets || !form.reps) return;
+    if (!form.date || form.weight === ''|| !form.sets || !form.reps) return;
     onSubmit({ ...form, weight: Number(form.weight), sets: Number(form.sets), reps: Number(form.reps) });
     setForm(empty);
   };
@@ -36,7 +36,6 @@ function WorkoutForm({initialValues = empty, onSubmit, submitLabel = 'Add workou
        size="small"  sx={{ width: 90 }}/>
       <Button type="submit" variant="contained">{submitLabel}</Button>
       {onCancel && <Button onClick={onCancel}>Cancel</Button>}
-      {onCancel && <button type="button" onClick={onCancel}>Cancel</button>}
       </Box>
   );
 }
