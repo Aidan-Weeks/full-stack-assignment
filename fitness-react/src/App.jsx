@@ -6,10 +6,12 @@ import LoginPage from './pages/loginPage';
 import SignupPage from './pages/signupPage';
 import WorkoutsPage from './pages/workoutsPage';
 import ProfilePage from './pages/profilePage';
+import Header from './components/SiteHeader';
 
 const App = () => (
   <BrowserRouter>
     <AuthContextProvider>
+      <Header />
       <Routes>
         <Route path="/" element={<StartPage />} />
         <Route path="/login" element={<LoginPage />} />
