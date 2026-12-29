@@ -4,7 +4,7 @@ export const getWorkouts = async () => {
     throw new Error(`Could not load workouts (${response.status})`);
   }
   const data = await response.json();
-  return data.workouts;    
+  return data;
 };
 
 export const addWorkout = async (workout) => {

@@ -24,13 +24,13 @@ function App() {
 
    const updateWorkout = (update) => {
     updateWorkoutApi(update)
-      .then((saved) => setWorkouts(workouts.map((workout) => (workout.id === saved.id ? saved : workout))))
-      .catch((err) => setError(err.message));
+    .then((saved) => setWorkouts((prev) => prev.map((workout) => (workout._id === saved._id ? saved : workout))))
+    .catch((err) => setError(err.message));
   };
 
    const deleteWorkout = (id) => {
     deleteWorkoutApi(id)
-      .then(() => setWorkouts(workouts.filter((workout) => workout.id !== id)))
+    .then(() => setWorkouts((prev) => prev.filter((workout) => workout._id !== id)))
       .catch((err) => setError(err.message));
   };
 
@@ -44,9 +44,12 @@ function App() {
         <WorkoutForm onSubmit={addWorkout} />
       </Paper>
 
+      {workouts.length === 0 && (
+        <Typography color="text.secondary">No workouts yet. Add your first one above.</Typography>
+      )}
+      
       {workouts.map((w) => (
-        <Workout key={w.id} workout={w} onUpdate={updateWorkout} onDelete={deleteWorkout} />
-      ))}
+        <Workout key={w._id} workout={w} onUpdate={updateWorkout} onDelete={deleteWorkout} />      ))}
     </Container>
   );
 }

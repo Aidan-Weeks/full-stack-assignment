@@ -15,7 +15,7 @@ function Workout ({workout, onUpdate, onDelete }){
     return (
         <Card sx={{ mb: 2, p: 2 }}>
         <WorkoutForm
-          initialValues={workout}
+          initialValues={{ ...workout, date: workout.date.slice(0, 10) }}
           submitLabel="Save"
           onSubmit={(updated) => {
             onUpdate(updated);
@@ -38,7 +38,7 @@ function Workout ({workout, onUpdate, onDelete }){
         <IconButton aria-label="edit" onClick={() => setEditing(true)}>
           <EditIcon />
         </IconButton>
-        <IconButton aria-label="delete" onClick={() => onDelete(workout.id)}>
+        <IconButton aria-label="delete" onClick={() => onDelete(workout._id)}>
           <DeleteIcon color="error" />
         </IconButton>
       </CardActions>
