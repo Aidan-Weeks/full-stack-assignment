@@ -1,41 +1,38 @@
-import { Link } from "react-router";
-import { Container, Typography, TextField, Button, Stack } from "@mui/material";
+import { useContext, useState } from 'react';
+import { Link, Navigate, useLocation } from 'react-router';
+import { Alert, Button, Container, Stack, TextField, Typography } from '@mui/material';
+import { AuthContext } from '../contexts/authContext';
 
 const LoginPage = () => {
+  const { isAuthenticated, authenticate } = useContext(AuthContext);
+  const [username, setUsername] = useState('');
+  const [password, setPassword] = useState('');
+  const [error, setError] = useState('');
+  const location = useLocation();
 
-    return (
-        <Container maxWidth="xs" sx={{ mt: 4, textAlign: "center" }}>
-            <Stack spacing={2}>
-                <Typography variant="h4">
-                    Login page
-                </Typography>
+  if (isAuthenticated) {
+    return <Navigate to={location.state?.from?.pathname ?? '/workouts'} replace />;
+  }
 
-                <Typography>
-                    You must log in to view the protected pages
-                </Typography>
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    authenticate(username, password).catch((err) => setError(err.message));
+  };
 
-                <TextField
-                    id="username"
-                    label="User name"
-                />
-
-                <TextField
-                    id="password"
-                    label="Password"
-                    type="password"
-                />
-
-                <Button variant="contained">
-                    Log in
-                </Button>
-
-                <Typography>
-                    Not Registered? {" "}
-                    <Link to="/signup">Sign Up!</Link>
-                </Typography>
-            </Stack>
-        </Container>
-    );
+  return (
+    <Container maxWidth="xs" sx={{ mt: 4 }}>
+      <Stack component="form" spacing={2} onSubmit={handleSubmit}>
+        <Typography variant="h4" component="h1">Log in</Typography>
+        {error && <Alert severity="error">{error}</Alert>}
+        <TextField label="Username" required value={username} onChange={(e) => setUsername(e.target.value)} />
+        <TextField label="Password" type="password" required value={password} onChange={(e) => setPassword(e.target.value)} />
+        <Button type="submit" variant="contained">Log in</Button>
+        <Typography>
+          Not registered? <Link to="/signup">Sign up</Link>
+        </Typography>
+      </Stack>
+    </Container>
+  );
 };
 
 export default LoginPage;
