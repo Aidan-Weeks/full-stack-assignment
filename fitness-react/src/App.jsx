@@ -8,9 +8,12 @@ import WorkoutsPage from './pages/workoutsPage';
 import ProfilePage from './pages/profilePage';
 import Header from './components/SiteHeader';
 import WorkoutDetailsPage from './pages/workoutDetailsPage.jsx';
+import FavouritesContextProvider from './contexts/favouritesContext';
+
 const App = () => (
   <BrowserRouter>
     <AuthContextProvider>
+       <FavouritesContextProvider>  
       <Header />
       <Routes>
         <Route path="/" element={<StartPage />} />
@@ -25,6 +28,7 @@ const App = () => (
 
         <Route path="*" element={<Navigate to="/" />} />
       </Routes>
+      </FavouritesContextProvider>
     </AuthContextProvider>
   </BrowserRouter>
 );

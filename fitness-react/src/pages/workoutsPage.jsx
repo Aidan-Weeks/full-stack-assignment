@@ -20,6 +20,7 @@ function WorkoutsPage() {
     const refresh = () => {
     queryClient.invalidateQueries({ queryKey: ['workouts'] });
     queryClient.invalidateQueries({ queryKey: ['workout'] });
+    queryClient.invalidateQueries({ queryKey: ['favourites'] });
     };
 
 

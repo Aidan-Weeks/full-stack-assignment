@@ -1,5 +1,8 @@
-import { useState } from 'react';
+import { useContext, useState } from 'react';
 import Card from '@mui/material/Card';
+import StarIcon from '@mui/icons-material/Star';
+import StarBorderIcon from '@mui/icons-material/StarBorder';
+import { FavouritesContext } from '../contexts/favouritesContext';
 import CardContent from '@mui/material/CardContent';
 import CardActions from '@mui/material/CardActions';
 import Typography from '@mui/material/Typography';
@@ -12,7 +15,16 @@ import { Link } from 'react-router';
 
 function Workout ({workout, onUpdate, onDelete }){
     const [editing, setEditing] = useState(false);
-
+    const { favourites, addToFavourites, removeFromFavourites } = useContext(FavouritesContext);
+    const favourite = favourites.find((f) => f.workoutId?._id === workout._id);
+    
+    const toggleFavourite = () => {
+      if (favourite) {
+        removeFromFavourites(favourite._id);
+      } else {
+        addToFavourites(workout._id);
+      }
+    };
     if (editing) {
     return (
         <Card sx={{ mb: 2, p: 2 }}>
@@ -44,6 +56,9 @@ function Workout ({workout, onUpdate, onDelete }){
         </IconButton>
         <IconButton aria-label="delete" onClick={() => onDelete(workout._id)}>
           <DeleteIcon color="error" />
+        </IconButton>
+        <IconButton aria-label="favourite" onClick={toggleFavourite}>
+          {favourite ? <StarIcon color="primary" /> : <StarBorderIcon />}
         </IconButton>
       </CardActions>
     </Card>
