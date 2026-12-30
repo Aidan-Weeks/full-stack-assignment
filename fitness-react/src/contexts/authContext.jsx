@@ -1,9 +1,11 @@
 import { createContext, useState } from 'react';
 import { login } from '../api/auth-api';
+import { useQueryClient } from '@tanstack/react-query';
 
 export const AuthContext = createContext(null);
 
 const AuthContextProvider = ({ children }) => {
+  const queryClient = useQueryClient();
   const [token, setToken] = useState(localStorage.getItem('token'));
   const [userName, setUserName] = useState(localStorage.getItem('userName') ?? '');
 
@@ -20,6 +22,7 @@ const AuthContextProvider = ({ children }) => {
     localStorage.removeItem('userName');
     setToken(null);
     setUserName('');
+    queryClient.clear();
   };
 
   return (

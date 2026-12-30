@@ -1,4 +1,5 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { getWorkouts, addWorkout as addWorkoutApi, updateWorkout as updateWorkoutApi, deleteWorkout as deleteWorkoutApi } from '../api/workouts-api';
 import Workout from '../components/workout';
 import WorkoutForm from '../components/WorkoutForm';
@@ -8,32 +9,31 @@ import Paper from '@mui/material/Paper';
 import Alert from '@mui/material/Alert';
 
 function WorkoutsPage() {
-  const [workouts, setWorkouts] = useState([]);
   const [error, setError] = useState('');
+    const queryClient = useQueryClient();
 
-  useEffect(() => {
-    getWorkouts()
-      .then((list) => setWorkouts(list))
-      .catch((err) => setError(err.message));
-  }, []);
+    const { data: workouts = [], error: loadError, isPending } = useQuery({
+    queryKey: ['workouts'],
+    queryFn: getWorkouts,
+    });
 
-  const addWorkout = (workout) => {
-    addWorkoutApi(workout)
-      .then((saved) => setWorkouts((prev) => [...prev, saved]))
-      .catch((err) => setError(err.message));
-  };
+    const refresh = () => {
+    queryClient.invalidateQueries({ queryKey: ['workouts'] });
+    queryClient.invalidateQueries({ queryKey: ['workout'] });
+    };
 
-  const updateWorkout = (update) => {
-    updateWorkoutApi(update)
-      .then((saved) => setWorkouts((prev) => prev.map((workout) => (workout._id === saved._id ? saved : workout))))
-      .catch((err) => setError(err.message));
-  };
 
-  const deleteWorkout = (id) => {
-    deleteWorkoutApi(id)
-      .then(() => setWorkouts((prev) => prev.filter((workout) => workout._id !== id)))
-      .catch((err) => setError(err.message));
-  };
+ const addWorkout = (workout) => {
+  addWorkoutApi(workout).then(refresh).catch((err) => setError(err.message));
+};
+
+const updateWorkout = (update) => {
+  updateWorkoutApi(update).then(refresh).catch((err) => setError(err.message));
+};
+
+const deleteWorkout = (id) => {
+  deleteWorkoutApi(id).then(refresh).catch((err) => setError(err.message));
+};
 
   return (
     <Container maxWidth="md" sx={{ py: 4 }}>
@@ -46,12 +46,14 @@ function WorkoutsPage() {
           {error}
         </Alert>
       )}
+      {loadError && <Alert severity="error" sx={{ mb: 2 }}>{loadError.message}</Alert>}
+      {isPending && <Typography>Loading...</Typography>}
 
       <Paper sx={{ p: 2, mb: 3 }}>
         <WorkoutForm onSubmit={addWorkout} />
       </Paper>
 
-      {workouts.length === 0 && (
+       {!isPending && !loadError && workouts.length === 0 && (
         <Typography color="text.secondary">No workouts yet. Add your first one above.</Typography>
       )}
 
