@@ -1,21 +1,17 @@
-import { useState, useEffect } from 'react';
+import { useQuery } from '@tanstack/react-query';
 import { Link, useParams } from 'react-router';
 import { Alert, Box, Button, Card, CardActions, CardContent, Container, Stack, Typography } from '@mui/material';
 import { getWorkoutById } from '../api/workouts-api';
 
 const workoutDetailsPage = () => {
   const { id } = useParams();
-  const [workout, setWorkout] = useState(null);
-  const [error, setError] = useState('');
+  const { data: workout, error, isPending } = useQuery({
+    queryKey: ['workout', id],
+    queryFn: () => getWorkoutById(id),
+  });
 
-  useEffect(() => {
-    getWorkoutById(id)
-      .then((data) => setWorkout(data))
-      .catch((err) => setError(err.message));
-  }, [id]);
-
-  if (error) return <Alert severity="error">{error}</Alert>;
-  if (!workout) return <Typography>Loading...</Typography>;
+if (isPending) return <Typography>Loading...</Typography>;
+if (error) return <Alert severity="error">{error.message}</Alert>;
 
    return (
   <Container maxWidth="sm" sx={{ py: 4 }}>
