@@ -1,5 +1,6 @@
 import express from 'express';
 import Workout from './workoutModel';
+import Favourite from '../favourites/favouriteModel';
 
 const router = express.Router();
 
@@ -37,6 +38,7 @@ router.put('/:id', async (req, res) => {
 router.delete('/:id', async (req, res) => {
     const result = await Workout.deleteOne({ _id: req.params.id, userId: req.user._id });
     if (result.deletedCount) {
+        await Favourite.deleteMany({ workoutId: req.params.id });
         res.status(204).send();
     } else {
         res.status(404).json({ status: 404, message: 'Workout not found' });

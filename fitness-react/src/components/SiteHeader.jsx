@@ -22,6 +22,7 @@ const Header = () => {
           {isAuthenticated && (
             <Box component="nav" sx={{ display: 'flex', gap: 1 }}>
               <Button color="inherit" component={Link} to="/workouts">Workouts</Button>
+              <Button color="inherit" component={Link} to="/favourites">Favourites</Button>
               <Button color="inherit" component={Link} to="/profile">Profile</Button>
             </Box>
           )}

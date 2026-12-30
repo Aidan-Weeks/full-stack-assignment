@@ -9,10 +9,10 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 const theme = createTheme({
   palette: {
     primary: { main: '#c62828' },   
-    background: { default: '#f5f5f5' },
+    background: { default: '#f5f5f5' }, 
+  },
     shape: { borderRadius: 10 },
     typography: { button: { textTransform: 'none', fontWeight: 600 } },
-  },
 });
 
 const queryClient = new QueryClient({
