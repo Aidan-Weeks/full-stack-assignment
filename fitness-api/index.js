@@ -6,6 +6,7 @@ import workoutsRouter from './api/workouts';
 import sensorDataRouter from './api/sensorData';
 import usersRouter from './api/users';
 import authenticate from './authenticate';
+import favouritesRouter from './api/favourites';
 
 dotenv.config();
 
@@ -26,6 +27,7 @@ app.use(express.json());
 app.use(express.static('public'));
 
 app.use('/api/users', usersRouter);
+app.use('/api/workouts/favourites', authenticate, favouritesRouter);
 app.use('/api/workouts', authenticate, workoutsRouter);
 app.use('/api/sensor-data', sensorDataRouter);
 
